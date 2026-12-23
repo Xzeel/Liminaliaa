@@ -7,6 +7,7 @@
 package id.xzeelarcadia.liminalia.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import id.xzeelarcadia.liminalia.compat.CompatScreen;
 import id.xzeelarcadia.liminalia.compat.GameCompat;
 import id.xzeelarcadia.liminalia.config.ConfigManager;
 import id.xzeelarcadia.liminalia.ui.model.Rect;
@@ -20,11 +21,8 @@ import id.xzeelarcadia.liminalia.util.TextUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.ArrayList;
@@ -32,7 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-final class LiminaliaSettingsScreen extends Screen {
+final class LiminaliaSettingsScreen extends CompatScreen {
     private static final int CONTROL_HEIGHT = 20;
     private static final int STEP_WIDTH = 18;
     private static final int SWATCH_WIDTH = 16;
@@ -89,9 +87,8 @@ final class LiminaliaSettingsScreen extends Screen {
         GameCompat.setScreen(minecraft, session.parent());
     }
 
-    @NullMarked
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void paint(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         painter.frame(graphics, layout, session.category(), description, mouseX, mouseY, session.resetArmed());
         Rect content = layout.content();
         graphics.enableScissor(content.x(), layout.rowTop(), content.right(), content.bottom());
@@ -100,7 +97,6 @@ final class LiminaliaSettingsScreen extends Screen {
         }
         graphics.disableScissor();
         painter.scrollbar(graphics, layout, session.scroll(), maxScroll, totalHeight);
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
     }
 
     @NullMarked
@@ -123,7 +119,7 @@ final class LiminaliaSettingsScreen extends Screen {
     }
 
     private void playClick() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F, 1.0F));
+        minecraft.getSoundManager().play(GameCompat.clickSound());
     }
 
     private boolean handleClick(double pointerX, double pointerY) {

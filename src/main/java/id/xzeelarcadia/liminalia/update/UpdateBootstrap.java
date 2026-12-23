@@ -22,7 +22,7 @@ import java.util.function.BooleanSupplier;
 public final class UpdateBootstrap {
     private static final String MOD_MENU_ID = "modmenu";
     private static final String SLUG_KEY = "modrinth";
-    private static final String PROJECT_URL = "https://github.com/Xzeel/Liminaliaa";
+    private static final String PROJECT_URL = "https://github.com/Xzeel/Liminalia";
     private static final CompletableFuture<UpdateService> SERVICE = new CompletableFuture<>();
 
     private UpdateBootstrap() {

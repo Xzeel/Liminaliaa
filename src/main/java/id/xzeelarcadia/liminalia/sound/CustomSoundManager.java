@@ -7,10 +7,10 @@
 package id.xzeelarcadia.liminalia.sound;
 
 import id.xzeelarcadia.liminalia.LiminaliaClient;
+import id.xzeelarcadia.liminalia.compat.GameCompat;
 import id.xzeelarcadia.liminalia.config.TitleSettings;
 import id.xzeelarcadia.liminalia.title.Title;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
 
 public final class CustomSoundManager {
@@ -22,6 +22,6 @@ public final class CustomSoundManager {
         float pitch = Math.clamp(settings.soundPitch * title.soundPitchMultiplier(),
                 TitleSettings.MIN_PITCH, TitleSettings.MAX_PITCH);
         SoundEvent event = SoundEvent.createVariableRangeEvent(LiminaliaClient.id(title.type().key()));
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, pitch, settings.soundVolume));
+        Minecraft.getInstance().getSoundManager().play(GameCompat.uiSound(event, pitch, settings.soundVolume));
     }
 }

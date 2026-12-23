@@ -6,33 +6,27 @@
 
 package id.xzeelarcadia.liminalia.effect;
 
+import id.xzeelarcadia.liminalia.compat.CompatHudElement;
 import id.xzeelarcadia.liminalia.title.Flash;
 import id.xzeelarcadia.liminalia.title.Title;
 import id.xzeelarcadia.liminalia.title.TitleManager;
 import id.xzeelarcadia.liminalia.util.ColorUtil;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.jspecify.annotations.NullMarked;
 
-public final class ImpactFlashRenderer implements HudElement {
+public final class ImpactFlashRenderer extends CompatHudElement {
     private final TitleManager titles;
 
     public ImpactFlashRenderer(TitleManager titles) {
         this.titles = titles;
     }
 
-    @NullMarked
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    protected void draw(GuiGraphicsExtractor graphics, float partialTick) {
         Title title = titles.current();
         Flash flash = title == null ? null : title.effects().flash();
         if (flash == null) {
             return;
         }
-        Minecraft client = Minecraft.getInstance();
-        float partialTick = client.isPaused() ? 0.0F : deltaTracker.getGameTimeDeltaPartialTick(true);
         float alpha = flash.alphaAt(titles.age() + partialTick);
         if (Math.round(alpha * 255.0F) <= 0) {
             return;

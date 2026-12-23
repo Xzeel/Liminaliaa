@@ -18,7 +18,6 @@ import id.xzeelarcadia.liminalia.title.TitleManager;
 import id.xzeelarcadia.liminalia.ui.SettingsLauncher;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -58,7 +57,7 @@ public final class LiminaliaCommands {
         dispatcher.register(ClientCommands.literal("liminalia")
                 .then(preview("biomepreview", "liminalia.command.preview.biome",
                         (source, id, first) -> biomes.preview(id, source.getLevel(), first),
-                        source -> source.registryAccess().lookupOrThrow(Registries.BIOME).keySet().stream()))
+                        source -> source.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).keySet().stream()))
                 .then(preview("dimensionpreview", "liminalia.command.preview.dimension",
                         (source, id, first) -> dimensions.preview(id, source.getLevel(), source.getPlayer().blockPosition(), first),
                         source -> source.levels().stream().map(ResourceKey::identifier)))
@@ -76,7 +75,7 @@ public final class LiminaliaCommands {
         return ClientCommands.literal(name)
                 .then(ClientCommands.argument(ID_ARGUMENT, IdentifierArgument.id())
                         .suggests((context, builder) ->
-                                SharedSuggestionProvider.suggestResource(suggestions.apply(context.getSource()), builder))
+                                ResourceSuggestions.suggest(suggestions.apply(context.getSource()), builder))
                         .executes(context -> runPreview(context, messageKey, action, false))
                         .then(ClientCommands.literal("discovery")
                                 .executes(context -> runPreview(context, messageKey, action, true))));

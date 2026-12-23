@@ -6,20 +6,18 @@
 
 package id.xzeelarcadia.liminalia.title;
 
+import id.xzeelarcadia.liminalia.compat.CompatHudElement;
 import id.xzeelarcadia.liminalia.config.ParticleStyle;
 import id.xzeelarcadia.liminalia.config.RevealStyle;
 import id.xzeelarcadia.liminalia.config.TitleSettings;
 import id.xzeelarcadia.liminalia.effect.AccentParticleHandler;
 import id.xzeelarcadia.liminalia.util.ColorUtil;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import org.jspecify.annotations.NullMarked;
 
-public final class TitleRenderer implements HudElement {
+public final class TitleRenderer extends CompatHudElement {
     private static final int MINIMUM_VISIBLE_ALPHA = 8;
     private static final float BADGE_SCALE_RATIO = 0.45F;
     private static final float COUNTER_SCALE_RATIO = 0.4F;
@@ -36,11 +34,9 @@ public final class TitleRenderer implements HudElement {
         this.particles = particles;
     }
 
-    @NullMarked
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    protected void draw(GuiGraphicsExtractor graphics, float partialTick) {
         Minecraft client = Minecraft.getInstance();
-        float partialTick = client.isPaused() ? 0.0F : deltaTracker.getGameTimeDeltaPartialTick(true);
         Title title = titles.current();
         if (title != null) {
             drawTitle(graphics, client.font, title, titles.age() + partialTick);

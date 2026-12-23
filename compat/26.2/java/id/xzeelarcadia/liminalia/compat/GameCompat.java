@@ -11,6 +11,9 @@ import id.xzeelarcadia.liminalia.util.ColorUtil;
 import java.net.URI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
 import net.minecraft.world.attribute.EnvironmentAttribute;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
@@ -23,6 +26,14 @@ public final class GameCompat {
 
     public static void openUri(URI uri) {
         Util.getPlatform().openUri(uri);
+    }
+
+    public static SimpleSoundInstance uiSound(SoundEvent event, float pitch, float volume) {
+        return SimpleSoundInstance.forUI(event, pitch, volume);
+    }
+
+    public static SimpleSoundInstance clickSound() {
+        return SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F, 1.0F);
     }
 
     public static InputConstants.Type keyboardType() {

@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.19.4"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
 }
 
 version = "${property("mod_version")}+${property("minecraft_version")}"
@@ -31,7 +31,7 @@ dependencies {
 }
 
 sourceSets.main {
-    java.srcDir(rootProject.file("compat/${property("minecraft_version")}/java"))
+    java.srcDir(rootProject.file("compat/${property("compat_version")}/java"))
 }
 
 java {
