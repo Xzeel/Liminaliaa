@@ -6,7 +6,7 @@
 <p align="center"><em>Cinematic location titles when crossing biomes and dimensions.</em></p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/Version-v1.3.2-AC92FB.svg" alt="Version">
+  <img src="https://shieldcn.dev/github/Xzeel/Liminaliaa/release.svg?label=Release&color=AC92FB" alt="Releases">
   <img src="https://shieldcn.dev/github/Xzeel/Liminaliaa/downloads.svg?label=Downloads&color=AC92FB" alt="Downloads">
   <img src="https://shieldcn.dev/github/Xzeel/Liminaliaa/stars.svg?label=Stars&color=AC92FB" alt="Stars">
   <img src="https://shieldcn.dev/github/Xzeel/Liminaliaa/license.svg?label=License&color=AC92FB" alt="License">
