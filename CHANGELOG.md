@@ -7,7 +7,6 @@ All notable changes to **Liminalia** will be documented in this file.
 ## [1.3.2] - 2026-12-23
 
 ### Added
-
 - Supports the latest version of Minecraft 26.4.
 
 ---
@@ -15,11 +14,9 @@ All notable changes to **Liminalia** will be documented in this file.
 ## [1.3.1] - 2026-12-19
 
 ### Added
-
 - Added an update checker feature via Modrinth. You can check for updates in the Help & Support settings or via the mod menu.
 
 ### Changed
-
 - Adjusting the line spacing between sentences in the settings.
 
 ---
