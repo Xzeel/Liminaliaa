@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.3.3] - 2026-12-27
+
+### Changed
+- Changed the sound effects in the latest .ogg file.
+- Changed the text in Discord links, Donate links, and others. and bump version from v1.3.2 to v1.3.3.
+
 ## [1.3.2] - 2026-12-23
 
 ### Added
@@ -14,8 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Minecraft support range is now **26.1 – 26.4** (Stonecutter active version remains **26.3**).
-
----
 
 ## [1.3.1] - 2026-12-19
 
@@ -25,8 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Adjusted line spacing between sentences in the settings UI.
-
----
 
 ## [1.3.0] - 2026-12-13
 
@@ -39,8 +41,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Configuration is exposed through the custom Settings UI as the primary user-facing interface.
 
----
-
 ## [1.2.1] - 2026-12-10
 
 ### Added
@@ -49,8 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Target environment documentation and dependency matrix updated per Minecraft line (26.1 / 26.2 / 26.3).
-
----
 
 ## [1.2.0] - 2026-12-08
 
@@ -67,8 +65,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Command feedback in chat always uses the Liminalia prefix style.
 
----
-
 ## [1.1.0] - 2026-12-07
 
 ### Added
@@ -82,8 +78,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Title presentation expanded beyond basic fade-only banners.
 
----
-
 ## [1.0.1] - 2026-12-05
 
 ### Added
@@ -93,8 +87,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Default sounds no longer require a separate resource pack to play.
 - Document status set to Release.
-
----
 
 ## [1.0.0] - 2026-12-01
 
